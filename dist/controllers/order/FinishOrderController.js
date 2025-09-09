@@ -1,0 +1,16 @@
+"use strict";
+Object.defineProperty(exports, "__esModule", { value: true });
+exports.FinishOrderController = void 0;
+const FinishOrderService_1 = require("../../services/order/FinishOrderService");
+class FinishOrderController {
+    async handle(req, res) {
+        const { orderId } = req.body;
+        const finishOrderService = new FinishOrderService_1.FinishOrderService();
+        const order = await finishOrderService.execute({
+            orderId
+        });
+        return res.json(order);
+    }
+}
+exports.FinishOrderController = FinishOrderController;
+//# sourceMappingURL=FinishOrderController.js.map
